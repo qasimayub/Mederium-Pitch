@@ -83,6 +83,21 @@ strong{font-weight:600;color:var(--ink)}
 .cover .intro{font-size:27px;line-height:1.6;max-width:1040px;color:var(--body)}
 .cover .byline{margin-top:auto;font-size:21px;line-height:1.7;color:#606973}
 .cover .byline a{color:var(--accent)}
+.opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:80px}
+.opening-copy{display:flex;flex-direction:column;gap:30px}
+.opening h1{font-size:72px;letter-spacing:-3.4px;line-height:1.05;text-wrap:balance}
+.opening .intro{font-size:25px;line-height:1.6;color:var(--body)}
+.opening .byline{font-size:21px;color:#606973;margin-top:18px}
+.film{position:relative;border-radius:22px;overflow:hidden;background:#f3f6f9;aspect-ratio:16/9;
+  border:1px solid rgba(20,33,29,.1);box-shadow:0 40px 80px -30px rgba(36,55,77,.32),0 12px 24px -12px rgba(36,55,77,.12)}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.film.r{transform:translate3d(48px,0,0) scale(.98)}
+.is-active .film.r{transform:none}
+.film-play{position:absolute;left:24px;bottom:22px;padding:13px 22px;border:0;border-radius:999px;cursor:pointer;
+  font:600 18px Poppins,sans-serif;color:#fff;background:var(--accent);box-shadow:0 10px 24px -10px rgba(36,55,77,.5);
+  transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.film-play:hover{transform:translateY(-1px)}
+.film.playing .film-play{opacity:0;pointer-events:none}
 
 /* Rows and splits */
 .content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:34px}
@@ -136,7 +151,7 @@ strong{font-weight:600;color:var(--ink)}
 .target b{font-size:27px;font-weight:600;color:var(--accent);letter-spacing:-.6px}
 .target p{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.5px;line-height:1.3}
 .target p .sub{display:block;font-size:20px;font-weight:400;color:var(--body);letter-spacing:0;margin-top:4px}
-.plan .rows{gap:24px;padding-top:15px}
+.plan .rows{gap:20px;padding-top:15px}
 
 /* Comparison */
 table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:23px}
@@ -205,12 +220,18 @@ body.idle,body.idle #stage{cursor:none}
 <main id="stage">
 <div class="deck" id="deck">
 
-  <section class="slide cover" data-sky="wide" aria-label="Cover">
-    <div class="brand r"><img src="assets/mark.png" alt=""><span>Mederium</span></div>
-    <h1 class="r">Practice software<br>for doctors in Pakistan</h1>
-    <p class="intro r">Clinic websites, online booking, patient records and Urdu–English<br>e-prescriptions, run from one AI workspace.</p>
-    <p class="byline r">Muhammad Qasim Ayub, Founder</p>
-    <aside>About 15 seconds. “I’m Qasim, founder of Mederium. Mederium is practice software for doctors in Pakistan, and it is already live in Lahore.”</aside>
+  <section class="slide opening" data-sky="wide" aria-label="Cover">
+    <div class="opening-copy">
+      <div class="brand r"><img src="assets/mark.png" alt=""><span>Mederium</span></div>
+      <h1 class="r">Practice software for doctors in Pakistan</h1>
+      <p class="intro r">Clinic websites, online booking, patient records and Urdu–English e-prescriptions, run from one AI workspace.</p>
+      <p class="byline r">Muhammad Qasim Ayub, Founder</p>
+    </div>
+    <figure class="film r" id="film">
+      <video id="film-video" src="assets/launch-film.mp4" poster="assets/launch-film-poster.jpg" muted loop playsinline preload="auto"></video>
+      <button type="button" class="film-play" id="film-play">Play with sound</button>
+    </figure>
+    <aside>About 15 seconds. The launch film plays silently beside you. “Play with sound” restarts it from the beginning (70 seconds, which is a big share of a 5-minute pitch: play it only if you have time, or during Q&amp;A). “I’m Qasim, founder of Mederium. Mederium is practice software for doctors in Pakistan, and it is already live in Lahore.”</aside>
   </section>
 
   <section class="slide" data-sky="near" data-pan="-4,0" aria-label="Problem">
@@ -362,6 +383,7 @@ body.idle,body.idle #stage{cursor:none}
           <div class="rows">
             <div class="row r"><h3>Introductions to clinics</h3><p>Clinic owners, hospital groups and healthcare founders in LCE’s network.</p></div>
             <div class="row r"><h3>Sales and pricing mentorship</h3><p>A repeatable sales process and pricing that works for independent practices.</p></div>
+            <div class="row r"><h3>Business structure and planning</h3><p>Guidance on formalising our company structure and building a business and financial plan.</p></div>
             <div class="row r"><h3>Investors and grants</h3><p>Funding to hire the first sales and engineering team.</p></div>
           </div>
         </div>
@@ -503,6 +525,21 @@ body.idle,body.idle #stage{cursor:none}
     });
   }
 
+  // Launch film: silent loop on the cover; the button restarts it with sound.
+  const film = document.getElementById('film');
+  const video = document.getElementById('film-video');
+  document.getElementById('film-play').onclick = () => {
+    video.muted = false; video.loop = false; video.currentTime = 0; video.controls = true;
+    film.classList.add('playing'); video.play();
+  };
+  video.addEventListener('ended', () => {
+    film.classList.remove('playing'); video.controls = false; video.muted = true; video.loop = true; video.play();
+  });
+  function syncFilm(slide) {
+    if (slide.contains(video)) { if (!reduced) video.play().catch(() => {}); }
+    else { video.pause(); if (!video.muted) { video.muted = true; video.loop = true; video.controls = false; film.classList.remove('playing'); } }
+  }
+
   function go(index, opts = {}) {
     index = Math.max(0, Math.min(slides.length - 1, index));
     if (index === current) return;
@@ -523,6 +560,7 @@ body.idle,body.idle #stage{cursor:none}
     current = index;
     setSky(next, opts.first);
     countUp(next);
+    syncFilm(next);
     counter.textContent = `${index + 1} / ${slides.length}`;
     notes.textContent = next.querySelector('aside')?.textContent.trim() || 'No notes for this slide.';
     history.replaceState(null, '', '#' + (index + 1));
@@ -555,7 +593,7 @@ body.idle,body.idle #stage{cursor:none}
   });
 
   document.getElementById('stage').addEventListener('click', e => {
-    if (e.target.closest('a,button')) return;
+    if (e.target.closest('a,button,video')) return;
     (e.clientX < innerWidth * 0.25 ? prev : next)();
   });
   document.getElementById('prev').onclick = prev;
