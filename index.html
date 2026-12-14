@@ -98,6 +98,7 @@ strong{font-weight:600;color:var(--ink)}
   transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .film-play:hover{transform:translateY(-1px)}
 .film.playing .film-play{opacity:0;pointer-events:none}
+.film-still{display:none}
 
 /* Rows and splits */
 .content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:34px}
@@ -196,6 +197,8 @@ body.idle,body.idle #stage{cursor:none}
   html,body{height:auto;overflow:visible;background:#fff}
   #sky,#veil,.hud,.notes,.film-play{display:none}
   .film.r{opacity:1;transform:none}
+  .film video{display:none}
+  .film-still{display:block;width:100%;height:100%;object-fit:cover}
   #stage{position:static;display:block}
   .deck{position:static;transform:none;width:auto;height:auto}
   .slide{position:relative;width:1600px;height:900px;opacity:1;visibility:visible;transform:none;break-after:page;
@@ -230,6 +233,7 @@ body.idle,body.idle #stage{cursor:none}
     </div>
     <figure class="film r" id="film">
       <video id="film-video" src="assets/launch-film.mp4" poster="assets/launch-film-poster.jpg" muted loop playsinline preload="auto"></video>
+      <img class="film-still" src="assets/launch-film-poster.jpg" alt="">
       <button type="button" class="film-play" id="film-play">Play with sound</button>
     </figure>
     <aside>About 15 seconds. The launch film plays silently beside you. “Play with sound” restarts it from the beginning (70 seconds, which is a big share of a 5-minute pitch: play it only if you have time, or during Q&amp;A). “I’m Qasim, founder of Mederium. Mederium is practice software for doctors in Pakistan, and it is already live in Lahore.”</aside>
