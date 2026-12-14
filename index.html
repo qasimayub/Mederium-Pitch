@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Muhammad Qasim Ayub, Mederium">
+<meta name="description" content="Mederium: practice software for doctors in Pakistan. LCE Idea Launch pitch, December 2026.">
+<title>Mederium · LCE Idea Launch Pitch</title>
+<link rel="icon" href="assets/mark.png">
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url("assets/fonts/poppins-400.woff2") format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url("assets/fonts/poppins-500.woff2") format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url("assets/fonts/poppins-600.woff2") format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url("assets/fonts/poppins-700.woff2") format("woff2")}
+
+:root{
+  --ink:#20252b;--body:#525b66;--soft:#8a929c;--accent:#356b9a;--accent-soft:#e8f1f9;
+  --sky-top:#d9edfd;--sky-middle:#eaf5fe;--sky-haze:#f7fbff;--cloud-shade:#cfe1ee;
+  --ease:cubic-bezier(.22,1,.36,1);--glide:cubic-bezier(.65,0,.35,1);
+  --fit:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--sky-haze)}
+body{font-family:Poppins,system-ui,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Sky: the marketing site's drawn clouds, with a camera that flies through them ---------- */
+.sky-defs{position:absolute;width:0;height:0}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.55),transparent 60%),
+             linear-gradient(180deg,var(--sky-top) 0%,var(--sky-middle) 34%,var(--sky-haze) 68%,#fff 100%)}
+.camera{position:absolute;inset:-6%;will-change:transform;transform-origin:50% 46%;
+  transform:translate3d(var(--px,0),var(--py,0),0) scale(var(--zoom,1));
+  transition:transform 2.4s var(--glide)}
+.cloud{position:absolute;overflow:visible}
+.cloud svg{width:100%;overflow:visible;animation:drift var(--t,50s) ease-in-out var(--delay,0s) infinite alternate}
+.cloud .body ellipse{fill:#fff}
+.cloud .shade ellipse{fill:var(--cloud-shade);opacity:.8}
+.c1{top:47%;left:-4%;width:36%;--t:46s}
+.c2{top:30%;right:-6%;width:33%;--t:52s;--delay:-18s}
+.c3{top:9%;left:55%;width:19%;opacity:.75;--t:60s;--delay:-30s}
+.c4{top:70%;left:24%;width:22%;opacity:.85;--t:58s;--delay:-12s}
+.c5{top:12%;left:2%;width:17%;opacity:.6;--t:64s;--delay:-40s}
+.c6{top:66%;right:4%;width:25%;opacity:.9;--t:55s;--delay:-6s}
+@keyframes drift{from{transform:translate3d(-2.5%,0,0)}to{transform:translate3d(3.5%,-2%,0)}}
+#veil{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s var(--glide);
+  background:linear-gradient(180deg,rgba(249,252,255,0) 0%,rgba(255,255,255,.72) 34%,rgba(255,255,255,.96) 62%,#fff 100%)}
+body[data-sky="mid"] #veil{opacity:.55}
+body[data-sky="near"] #veil{opacity:1}
+
+/* ---------- Stage ---------- */
+#stage{position:fixed;inset:0;overflow:hidden}
+.deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--fit));transform-origin:center}
+.slide{position:absolute;inset:0;padding:96px 112px 92px;display:flex;flex-direction:column;gap:46px;
+  opacity:0;visibility:hidden;transform:scale(1.035);
+  transition:opacity .9s var(--ease),transform 1.3s var(--ease),visibility 0s linear .9s}
+.deck[data-dir="back"] .slide:not(.is-active){transform:scale(.965)}
+.slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity 1s var(--ease) .15s,transform 1.4s var(--ease) .1s,visibility 0s}
+.deck[data-dir] .slide.is-leaving{opacity:0;visibility:visible;transform:scale(.97)}
+.deck[data-dir="back"] .slide.is-leaving{transform:scale(1.03)}
+
+/* Reveal: content rises into place in reading order */
+.r{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.is-active .r{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 95ms + 380ms)}
+.slide.is-leaving .r{transition-delay:0s}
+
+/* ---------- Type ---------- */
+h1{font-size:96px;line-height:1.02;font-weight:700;letter-spacing:-5px;text-wrap:balance}
+h2{font-size:60px;line-height:1.06;font-weight:700;letter-spacing:-2.7px;max-width:1380px;text-wrap:balance}
+h3{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.7px}
+p{font-size:24px;line-height:1.55;color:var(--body);text-wrap:pretty}
+.accent{color:var(--accent)}
+
+/* Cover and close */
+.cover{align-items:center;text-align:center;justify-content:flex-start;padding-top:74px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:64px;height:64px;object-fit:contain}
+.brand span{font-size:40px;font-weight:700;letter-spacing:-2px}
+.cover h1{margin:104px 0 30px}
+.cover .intro{font-size:27px;line-height:1.6;max-width:1040px;color:var(--body)}
+.cover .byline{margin-top:auto;font-size:21px;line-height:1.7;color:#606973}
+.cover .byline a{color:var(--accent)}
+
+/* Rows and splits */
+.content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.rows{display:flex;flex-direction:column;gap:30px}
+.row{display:flex;flex-direction:column;gap:9px}
+.row p{font-size:22px;line-height:1.5}
+.narrative{gap:46px}
+.narrative .row{display:grid;grid-template-columns:360px minmax(0,1fr);gap:64px;align-items:baseline}
+.narrative .row h3{color:var(--accent);font-size:28px}
+.narrative .row p{font-size:26px;max-width:900px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:96px;align-items:center}
+
+/* Product slides: copy left, one real screen right */
+.product{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);grid-template-rows:auto 1fr;column-gap:84px;row-gap:34px;padding-top:110px}
+.product header{grid-column:1}
+.product .rows{grid-column:1;justify-content:flex-start;gap:26px}
+.product .row h3{font-size:24px}
+.product .row p{font-size:21px}
+.shot{grid-column:2;grid-row:1/span 2;align-self:center;border-radius:22px;overflow:hidden;background:#fff;
+  border:1px solid rgba(20,33,29,.1);box-shadow:0 40px 80px -30px rgba(36,55,77,.32),0 12px 24px -12px rgba(36,55,77,.12)}
+.shot img{display:block;width:100%;height:auto;transform:scale(1.08);transition:transform 7s var(--ease)}
+.is-active .shot img{transform:scale(1)}
+.shot.r{transform:translate3d(48px,0,0) scale(.98)}
+.is-active .shot.r{transform:none}
+
+/* Metrics */
+.stat{display:flex;flex-direction:column;gap:14px}
+.metric{font-size:116px;line-height:1.02;font-weight:600;letter-spacing:-5.5px;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.metric small{font-size:38px;letter-spacing:-1px;margin-right:10px;font-weight:600}
+.metric-label{font-size:27px;color:var(--ink);line-height:1.4}
+.muted{font-size:22px;line-height:1.6;max-width:560px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:96px}
+.plans h3{font-size:30px}
+.plans .metric{font-size:96px}
+.takeaway{font-size:24px;color:var(--ink);max-width:1360px}
+.founder{font-size:40px;letter-spacing:-1.6px}
+.role{font-size:23px;color:var(--accent)}
+
+/* Timeline of what shipped */
+.timeline{display:flex;flex-direction:column;gap:34px}
+.timeline>div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:baseline}
+.timeline b{font-size:28px;font-weight:600;color:var(--accent);letter-spacing:-.6px}
+.timeline h3{margin-bottom:6px}
+.timeline p{font-size:22px}
+
+/* Growth plan */
+.plan{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:80px;align-items:start}
+.col-title{font-size:20px;font-weight:500;color:var(--accent);margin-bottom:20px;letter-spacing:.2px}
+.target{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:baseline;padding:15px 0}
+.target b{font-size:27px;font-weight:600;color:var(--accent);letter-spacing:-.6px}
+.target p{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.5px;line-height:1.3}
+.target p .sub{display:block;font-size:20px;font-weight:400;color:var(--body);letter-spacing:0;margin-top:4px}
+.plan .rows{gap:24px;padding-top:15px}
+
+/* Comparison */
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:23px}
+th,td{text-align:left;padding:15px 16px 15px 0;font-weight:400}
+thead th{font-size:21px;font-weight:500;color:var(--soft)}
+thead th.us{color:var(--accent);font-weight:600}
+thead th:first-child{width:38%}
+tbody th{color:var(--ink)}
+td{color:var(--soft);white-space:nowrap}
+td.yes{color:var(--ink)}
+td.us{color:var(--accent);font-weight:600}
+
+/* Footer */
+footer{position:absolute;left:112px;right:112px;bottom:36px;display:flex;justify-content:space-between;font-size:15px;color:#8f98a1}
+footer a{color:#5f7a90}
+aside{display:none}
+.inline-link{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- Controls ---------- */
+.hud{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);display:flex;align-items:center;gap:4px;padding:6px;
+  border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(20,33,29,.08);box-shadow:0 10px 30px -12px rgba(36,55,77,.3);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .5s var(--ease),transform .5s var(--ease);z-index:5}
+body.show-hud .hud{opacity:1;transform:translate(-50%,0)}
+.hud button{width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:var(--accent);display:grid;place-items:center;cursor:pointer}
+.hud button:hover{background:var(--accent-soft)}
+.hud button svg{width:18px;height:18px}
+.hud .count{font:500 14px Poppins,sans-serif;color:var(--body);min-width:68px;text-align:center;font-variant-numeric:tabular-nums}
+.notes{position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);width:min(900px,calc(100vw - 40px));padding:20px 24px;border-radius:22px;
+  background:rgba(255,255,255,.94);border:1px solid rgba(20,33,29,.1);box-shadow:0 20px 50px -20px rgba(36,55,77,.35);
+  font-size:17px;line-height:1.6;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease);z-index:6;user-select:text}
+body.show-notes .notes{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#stage{cursor:pointer}
+body.idle,body.idle #stage{cursor:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+}
+
+/* ---------- Print: one slide per page ---------- */
+@page{size:1600px 900px;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  #sky,#veil,.hud,.notes{display:none}
+  #stage{position:static;display:block}
+  .deck{position:static;transform:none;width:auto;height:auto}
+  .slide{position:relative;width:1600px;height:900px;opacity:1;visibility:visible;transform:none;break-after:page;
+    background:linear-gradient(180deg,#f0f9ff 0,#f9fcff 180px,#fff 470px);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .slide.cover,.slide[data-sky="mid"]{background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.55),transparent 60%),linear-gradient(180deg,#e4f3ff,#f0f9ff 40%,#fff)}
+  .r,.shot.r,.shot img{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-sky="wide">
+
+<svg class="sky-defs" aria-hidden="true" focusable="false">
+  <filter id="cloud" x="-50%" y="-100%" width="200%" height="300%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="4" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="70"/>
+    <feGaussianBlur stdDeviation="9"/>
+  </filter>
+</svg>
+
+<div id="sky" aria-hidden="true"><div class="camera" id="camera"></div></div>
+<div id="veil" aria-hidden="true"></div>
+
+<main id="stage">
+<div class="deck" id="deck">
+
+  <section class="slide cover" data-sky="wide" aria-label="Cover">
+    <div class="brand r"><img src="assets/mark.png" alt=""><span>Mederium</span></div>
+    <h1 class="r">Practice software<br>for doctors in Pakistan</h1>
+    <p class="intro r">Clinic websites, online booking, patient records and Urdu–English<br>e-prescriptions, run from one AI workspace.</p>
+    <p class="byline r">Muhammad Qasim Ayub, Founder<br>LCE Idea Launch, Cohort 5 · 15 December 2026</p>
+    <aside>About 15 seconds. “I’m Qasim, founder of Mederium. Mederium is practice software for doctors in Pakistan, and it is already live in Lahore.”</aside>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="-4,0" aria-label="Problem">
+    <header><h2 class="r">Small clinics run on phone calls, paper and WhatsApp</h2></header>
+    <div class="content">
+      <div class="rows narrative">
+        <div class="row r"><h3>Before the visit</h3><p>Patients call or message to ask who is in, what a visit costs and when to come. The front desk answers the same questions all day.</p></div>
+        <div class="row r"><h3>During the visit</h3><p>Doctors handwrite or type every prescription, often with Urdu instructions around English medicine names.</p></div>
+        <div class="row r"><h3>At follow-up</h3><p>Past visits sit in paper files and chat threads, so the doctor rebuilds the history each time the patient returns.</p></div>
+      </div>
+    </div>
+    <aside>About 30 seconds. Walk the three moments of a patient’s journey. The point: the doctor’s time goes to admin, and nothing connects the booking, the visit and the follow-up.</aside>
+    <footer><span>Mederium</span><span>02</span></footer>
+  </section>
+
+  <section class="slide product" data-sky="near" data-pan="4,-1" aria-label="Clinic websites">
+    <header><h2 class="r">Clinic websites that<br>take bookings</h2></header>
+    <div class="rows">
+      <div class="row r"><h3>A website of its own</h3><p>Doctors, services, fees and hours on the clinic’s own address, not a listing beside competitors.</p></div>
+      <div class="row r"><h3>Clinic AI answers patients</h3><p>Patients type or speak in Urdu or English. The assistant checks the schedule and books a free slot.</p></div>
+      <div class="row r"><h3>One practice calendar</h3><p>Every booking respects the doctor’s weekly hours and lands in the same calendar the staff use.</p></div>
+    </div>
+    <figure class="shot r"><img src="assets/site-chat.jpg" alt="Wellness Clinic’s website with its Clinic AI chat open"></figure>
+    <aside>About 30 seconds. This is Wellness Clinic’s real site. The front desk stops answering the same questions; patients book themselves at any hour.</aside>
+    <footer><span>Mederium</span><span>03</span></footer>
+  </section>
+
+  <section class="slide product" data-sky="near" data-pan="-3,-1" aria-label="Doctor workspace">
+    <header><h2 class="r">An AI workspace<br>for the doctor</h2></header>
+    <div class="rows">
+      <div class="row r"><h3>Dictate the prescription</h3><p>Speak Urdu, English or both. Mederium drafts the diagnosis with its ICD-10 code, the medicines and Urdu instructions for the patient.</p></div>
+      <div class="row r"><h3>Review, then issue</h3><p>The doctor checks every line and prints on their own pad. The prescription stays in the patient’s record for the next visit.</p></div>
+      <div class="row r"><h3>Manage the day by message</h3><p>Book, move or cancel visits with a typed or spoken message. Nothing changes until the doctor approves.</p></div>
+    </div>
+    <figure class="shot r"><img src="assets/prescription.jpg" alt="Mederium prescription editor with Urdu instructions and the doctor’s pad preview"></figure>
+    <aside>About 35 seconds. The doctor stays in control: AI drafts, the doctor decides. This is the habit that makes doctors stay, because their records build up in Mederium.</aside>
+    <footer><span>Mederium</span><span>04</span></footer>
+  </section>
+
+  <section class="slide" data-sky="mid" data-pan="0,2" aria-label="Traction">
+    <header><h2 class="r">Live in Lahore since October 2026</h2></header>
+    <div class="content">
+      <div class="split">
+        <div class="stat">
+          <div class="metric r"><small>PKR</small><span data-count="100000">100,000</span></div>
+          <p class="metric-label r">collected to date. All 4 doctors pay.</p>
+          <p class="muted r">PKR 10,000 per doctor per month, at 2 partner clinics across 4 hospital locations in Lahore.</p>
+        </div>
+        <div class="rows">
+          <div class="row r"><h3>Wellness Clinic</h3><p>Physiotherapy and orthopaedics at Saleem Memorial Hospital. <a class="inline-link" href="https://wellness.mederium.com/" target="_blank" rel="noopener">wellness.mederium.com</a></p></div>
+          <div class="row r"><h3>Pediatric Associates</h3><p>Paediatric and newborn care at Fatima Memorial, Omar Hospital and Punjab Medical Centre. <a class="inline-link" href="https://pediatricassociates.mederium.com/" target="_blank" rel="noopener">pediatricassociates.mederium.com</a></p></div>
+        </div>
+      </div>
+    </div>
+    <aside>About 30 seconds. Real clinics with real patients. PKR 100,000 to date: 2 doctors × 3 months + 2 doctors × 2 months, at PKR 10,000 a month.</aside>
+    <footer><a href="https://mederium.com/clinics" target="_blank" rel="noopener">mederium.com/clinics</a><span>05</span></footer>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="3,0" aria-label="Progress">
+    <header><h2 class="r">Built and launched in three months</h2></header>
+    <div class="content">
+      <div class="timeline">
+        <div class="r"><b>September</b><div><h3>Platform built</h3><p>Clinic websites, online booking, the doctor portal and its AI assistant.</p></div></div>
+        <div class="r"><b>October</b><div><h3>Live on mederium.com</h3><p>First Lahore clinics onboarded, with automated deployments and daily backups.</p></div></div>
+        <div class="r"><b>November</b><div><h3>E-prescriptions and voice</h3><p>Prescriptions from Urdu and English dictation, voice notes for every doctor, launch pricing.</p></div></div>
+        <div class="r"><b>December</b><div><h3>Doctor app for iOS and Android</h3><p>Built on the live portal. App Store and Google Play release is next.</p></div></div>
+      </div>
+    </div>
+    <aside>About 25 seconds. Speed of execution as a solo founder. Everything on this slide is in production except the store release.</aside>
+    <footer><span>Mederium · 2026</span><span>06</span></footer>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="-4,1" aria-label="Market">
+    <header><h2 class="r">Independent practices are our entry market</h2></header>
+    <div class="content">
+      <div class="split">
+        <div class="stat">
+          <div class="metric r"><span data-count="336582">336,582</span></div>
+          <p class="metric-label r">registered doctors in Pakistan in 2025</p>
+          <p class="muted r">Every 1% of them on Essential is about PKR <span data-count="646">646</span> million a year.</p>
+        </div>
+        <div class="rows">
+          <div class="row r"><h3>Who we sell to</h3><p>Independent doctors and small clinics in Lahore with repeat patients and a one- or two-person front desk.</p></div>
+          <div class="row r"><h3>Where we start</h3><p>Rehabilitation, paediatrics and other outpatient specialties where follow-ups make records useful every week.</p></div>
+          <div class="row r"><h3>How we reach them</h3><p>Direct sales to clinic owners, setup done for them, then referrals between doctors who share hospitals.</p></div>
+        </div>
+      </div>
+    </div>
+    <aside>About 30 seconds. 1% of 336,582 doctors × PKR 15,999 × 12 months ≈ PKR 646 million. Registered doctors include non-practising ones, so treat this as scale, not a forecast.</aside>
+    <footer><a href="https://finance.gov.pk/survey/chapter_26/11_Health_and_Nutrition.pdf" target="_blank" rel="noopener">Pakistan Economic Survey 2025–26, Table 11.4</a><span>07</span></footer>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="4,1" aria-label="Business model">
+    <header><h2 class="r">A monthly subscription per doctor</h2></header>
+    <div class="content">
+      <div class="plans">
+        <div class="stat">
+          <h3 class="r">Essential</h3>
+          <div class="metric r"><small>PKR</small><span data-count="15999">15,999</span></div>
+          <p class="metric-label r">per doctor, per month</p>
+          <p class="muted r">Clinic website, booking, records, AI assistant and e-prescriptions. PKR 11,999 a month on annual billing.</p>
+        </div>
+        <div class="stat">
+          <h3 class="r">Pro</h3>
+          <div class="metric r"><small>PKR</small><span data-count="24999">24,999</span></div>
+          <p class="metric-label r">per doctor, per month</p>
+          <p class="muted r">Unlimited e-prescriptions and more hands-on support. PKR 19,999 a month on annual billing.</p>
+        </div>
+      </div>
+      <p class="takeaway r">No commission on consultation fees. Launch offer: the first 30 doctors get Essential at PKR 9,999 a month for a year.</p>
+    </div>
+    <aside>About 30 seconds. Every plan starts with a 3-month first payment, fully refundable within 7 days of handover. Live web calls are sold separately as Enterprise.</aside>
+    <footer><a href="https://mederium.com/pricing" target="_blank" rel="noopener">mederium.com/pricing</a><span>08</span></footer>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="-3,-1" aria-label="Team">
+    <header><h2 class="r">Founder and first hires</h2></header>
+    <div class="content">
+      <div class="split">
+        <div class="stat">
+          <h3 class="founder r">Muhammad Qasim Ayub</h3>
+          <p class="role r">Founder · BS Computer Science, LUMS (final year)</p>
+          <p class="r">Built the entire platform: clinic websites, the doctor portal, the AI agents and production infrastructure. Sells to and onboards every clinic. Self-funded.</p>
+        </div>
+        <div class="rows">
+          <div class="row r"><h3>Clinic sales and onboarding</h3><p>Take demos and setup off the founder so more practices can join each month.</p></div>
+          <div class="row r"><h3>Engineering</h3><p>Add capacity for the mobile app, integrations and reliability.</p></div>
+          <div class="row r"><h3>Clinical advisers</h3><p>Practising doctors who review prescription workflows and help us reach their peers.</p></div>
+        </div>
+      </div>
+    </div>
+    <aside>About 30 seconds. Be direct about being a solo founder and a final-year student: the product is built; the next constraint is sales capacity, which is what the first hire and LCE help with.</aside>
+    <footer><span>Mederium</span><span>09</span></footer>
+  </section>
+
+  <section class="slide" data-sky="mid" data-pan="0,3" aria-label="Growth plan">
+    <header><h2 class="r">Our growth plan, with LCE</h2></header>
+    <div class="content">
+      <div class="plan">
+        <div>
+          <p class="col-title r">Timeline</p>
+          <div class="target r"><b>Months 1–3</b><p><span class="n" data-count="30">30</span> paying doctors<span class="sub">Fill the 30 launch-offer places</span></p></div>
+          <div class="target r"><b>Months 3–6</b><p><span class="n" data-count="50">50</span>+ paying doctors<span class="sub">Direct sales and introductions</span></p></div>
+          <div class="target r"><b>Months 6–12</b><p><span class="n" data-count="100">100</span>+ paying doctors<span class="sub">Referrals and new specialties</span></p></div>
+          <div class="target r"><b>Year 1 onwards</b><p>Enterprise hospital partnerships<span class="sub">Starting with our doctors’ hospitals</span></p></div>
+        </div>
+        <div>
+          <p class="col-title r">What we need from LCE</p>
+          <div class="rows">
+            <div class="row r"><h3>Introductions to clinics</h3><p>Clinic owners, hospital groups and healthcare founders in LCE’s network.</p></div>
+            <div class="row r"><h3>Sales and pricing mentorship</h3><p>A repeatable sales process and pricing that works for independent practices.</p></div>
+            <div class="row r"><h3>Investors and grants</h3><p>Funding to hire the first sales and engineering team.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside>About 35 seconds. Targets are goals, not forecasts. From year 1, sell Enterprise contracts to hospitals, starting with the four where our doctors already practise (Saleem Memorial, Fatima Memorial, Omar Hospital, Punjab Medical Centre). Quality bar: 85% of paying doctors still paying after 90 days, and 70% saving a visit record every week.</aside>
+    <footer><span>Mederium · Growth plan</span><span>10</span></footer>
+  </section>
+
+  <section class="slide cover" data-sky="wide" aria-label="Close">
+    <div class="brand r"><img src="assets/mark.png" alt=""><span>Mederium</span></div>
+    <h1 class="r">Mederium is live.<br>Now we scale it.</h1>
+    <p class="intro r">Bringing Lahore’s independent clinics onto one platform<br>for booking, records and e-prescriptions.</p>
+    <p class="byline r">Muhammad Qasim Ayub, Founder<br><a href="https://mederium.com" target="_blank" rel="noopener">mederium.com</a> · <a href="mailto:hello@mederium.com">hello@mederium.com</a></p>
+    <aside>About 10 seconds. “Thank you. Happy to take questions.” Leave this slide up during Q&amp;A; the next three are for answers.</aside>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="3,-1" aria-label="Comparison">
+    <header><h2 class="r">How we differ from the doctor directories</h2></header>
+    <div class="content">
+      <table>
+        <thead class="r"><tr><th></th><th class="us">Mederium</th><th>Oladoc</th><th>Marham</th><th>InstaCare</th><th>DoctorLane</th></tr></thead>
+        <tbody>
+          <tr class="r"><th>Online appointment booking</th><td class="us">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr class="r"><th>A website of the clinic’s own</th><td class="us">Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr class="r"><th>AI chatbot answering patients</th><td class="us">Yes</td><td>No</td><td>No</td><td>No</td><td class="yes">Yes</td></tr>
+          <tr class="r"><th>Patient records</th><td class="us">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr class="r"><th>Prescriptions dictated in Urdu or English</th><td class="us">Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr class="r"><th>AI assistant for the doctor’s schedule</th><td class="us">Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway r">Directories list a doctor beside competitors and own the patient relationship. Mederium gives the clinic its own.</p>
+    </div>
+    <aside>For questions. Checked against each company’s own website and app listings: Oladoc, Marham and InstaCare in November 2026, DoctorLane on 10 December 2026. DoctorLane’s AI finds doctors and books across its directory; its prescription builder is typed and prints dose timings in Urdu and English, with no voice dictation advertised.</aside>
+    <footer><span class="accent">For questions · Checked November–December 2026</span><span>A1</span></footer>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="-4,0" aria-label="Patient data">
+    <header><h2 class="r">Patient data stays with the doctor</h2></header>
+    <div class="content">
+      <div class="rows narrative">
+        <div class="row r"><h3>Separate records</h3><p>Each doctor’s patients are kept apart, even inside a shared clinic, unless the doctor chooses to share them.</p></div>
+        <div class="row r"><h3>Limited staff access</h3><p>Assistants manage appointments and basic details but cannot read clinical records or prescriptions.</p></div>
+        <div class="row r"><h3>Protected and recoverable</h3><p>Encrypted connections and files, daily backups, and 30 days to recover anything deleted. Patient data is never sold or used to train AI models.</p></div>
+      </div>
+    </div>
+    <aside>For questions about privacy, regulation or AI safety. On AI errors: the AI only drafts; the doctor reviews and issues every prescription.</aside>
+    <footer><span class="accent">For questions</span><span>A2</span></footer>
+  </section>
+
+  <section class="slide" data-sky="near" data-pan="4,1" aria-label="What comes next">
+    <header><h2 class="r">What comes next on the platform</h2></header>
+    <div class="content">
+      <div class="rows narrative">
+        <div class="row r"><h3>Doctor app in the stores</h3><p>The iOS and Android app is built. Store release follows the company’s developer account approval.</p></div>
+        <div class="row r"><h3>Live calls on clinic websites</h3><p>Patients call the clinic website in Urdu or English and book into the same schedule. Sold as Enterprise.</p></div>
+        <div class="row r"><h3>WhatsApp assistant</h3><p>Clinic enquiries and booking on WhatsApp through the official Business integration.</p></div>
+      </div>
+    </div>
+    <aside>For questions about the roadmap. Live calls are built and stay off until live checks pass.</aside>
+    <footer><span class="accent">For questions</span><span>A3</span></footer>
+  </section>
+
+</div>
+</main>
+
+<div class="notes" id="notes" role="note" aria-live="polite"></div>
+<nav class="hud" aria-label="Slide controls">
+  <button type="button" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="count" id="counter">1 / 14</span>
+  <button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" id="notes-btn" aria-label="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
+  <button type="button" id="full" aria-label="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const camera = document.getElementById('camera');
+  const notes = document.getElementById('notes');
+  const counter = document.getElementById('counter');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = -1;
+
+  // Clouds: the marketing site's shapes, six of them at different depths.
+  const shapes = [
+    [[190,150,150,58],[300,120,120,72],[400,158,130,50],[120,176,90,36]],
+    [[220,140,130,62],[340,112,110,70],[440,152,120,48],[300,180,170,34]],
+    [[200,140,170,30],[330,128,110,34]],
+  ];
+  const ell = (list, dy) => list.map(([cx,cy,rx,ry]) => `<ellipse cx="${cx}" cy="${cy+dy}" rx="${rx}" ry="${ry}"/>`).join('');
+  [0,1,2,1,2,0].forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = `cloud c${i+1}`;
+    el.innerHTML = `<svg viewBox="0 0 560 280"><g class="shade" filter="url(#cloud)">${ell(shapes[s],16)}</g><g class="body" filter="url(#cloud)">${ell(shapes[s],0)}</g></svg>`;
+    camera.appendChild(el);
+  });
+
+  // Camera per sky state: wide shows the whole sky, near flies in past the clouds.
+  const zoomFor = { wide: 1, mid: 1.32, near: 1.9 };
+  function setSky(slide, first) {
+    const state = slide.dataset.sky || 'near';
+    const [px, py] = (slide.dataset.pan || '0,0').split(',').map(Number);
+    document.body.dataset.sky = state;
+    if (first) {  // open on a closer view, then pull back to reveal the sky
+      camera.style.transition = 'none';
+      camera.style.setProperty('--zoom', 1.45);
+      camera.getBoundingClientRect();
+      camera.style.transition = '';
+    }
+    camera.style.setProperty('--zoom', zoomFor[state]);
+    camera.style.setProperty('--px', px + 'vw');
+    camera.style.setProperty('--py', py + 'vh');
+  }
+
+  // Reading order for reveals.
+  slides.forEach(s => s.querySelectorAll('.r').forEach((el, i) => el.style.setProperty('--i', i)));
+
+  // Count-up numbers.
+  const fmt = n => n.toLocaleString('en-US');
+  function countUp(slide) {
+    slide.querySelectorAll('[data-count]').forEach(el => {
+      const to = Number(el.dataset.count);
+      if (reduced) { el.textContent = fmt(to); return; }
+      const delay = 420 + (Number(el.closest('.r')?.style.getPropertyValue('--i')) || 0) * 95;
+      const dur = to > 1000 ? 1900 : 1300;
+      el.textContent = '0';
+      const start = performance.now() + delay;
+      const tick = now => {
+        if (current !== slides.indexOf(slide)) { el.textContent = fmt(to); return; }
+        const t = Math.min(1, Math.max(0, (now - start) / dur));
+        const e = 1 - Math.pow(1 - t, 4);
+        el.textContent = fmt(Math.round(to * e));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function go(index, opts = {}) {
+    index = Math.max(0, Math.min(slides.length - 1, index));
+    if (index === current) return;
+    const prev = slides[current];
+    deck.dataset.dir = index < current ? 'back' : 'forward';
+    if (prev) {
+      prev.classList.remove('is-active');
+      prev.classList.add('is-leaving');
+      prev.setAttribute('aria-hidden', 'true');
+      prev.inert = true;
+      setTimeout(() => prev.classList.remove('is-leaving'), 900);
+    }
+    const next = slides[index];
+    next.classList.remove('is-leaving');
+    next.classList.add('is-active');
+    next.removeAttribute('aria-hidden');
+    next.inert = false;
+    current = index;
+    setSky(next, opts.first);
+    countUp(next);
+    counter.textContent = `${index + 1} / ${slides.length}`;
+    notes.textContent = next.querySelector('aside')?.textContent.trim() || 'No notes for this slide.';
+    history.replaceState(null, '', '#' + (index + 1));
+  }
+
+  slides.forEach(s => { s.setAttribute('aria-hidden', 'true'); s.inert = true; });
+
+  // Fit the 1600 × 900 canvas to the window.
+  function fit() {
+    const f = Math.min(innerWidth / 1600, innerHeight / 900);
+    document.documentElement.style.setProperty('--fit', f);
+  }
+  addEventListener('resize', fit);
+  fit();
+
+  const next = () => go(current + 1), prev = () => go(current - 1);
+  const toggleFull = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  const toggleNotes = () => document.body.classList.toggle('show-notes');
+
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (/^[1-9]$/.test(k)) go(Number(k) - 1);
+  });
+
+  document.getElementById('stage').addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    (e.clientX < innerWidth * 0.25 ? prev : next)();
+  });
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('next').onclick = next;
+  document.getElementById('full').onclick = toggleFull;
+  document.getElementById('notes-btn').onclick = toggleNotes;
+
+  let touchX = null;
+  addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+    touchX = null;
+  });
+
+  // Controls appear on mouse movement and fade away when idle.
+  let idleTimer;
+  const wake = () => {
+    document.body.classList.add('show-hud');
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => { document.body.classList.remove('show-hud'); document.body.classList.add('idle'); }, 2600);
+  };
+  addEventListener('mousemove', wake);
+  addEventListener('touchstart', wake, { passive: true });
+
+  addEventListener('hashchange', () => go(Number(location.hash.slice(1)) - 1));
+  const start = Math.max(0, (Number(location.hash.slice(1)) || 1) - 1);
+  setTimeout(() => go(start, { first: start === 0 }), 60);
+  wake();
+})();
+</script>
+</body>
+</html>
