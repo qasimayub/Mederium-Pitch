@@ -70,6 +70,9 @@ h2{font-size:60px;line-height:1.06;font-weight:700;letter-spacing:-2.7px;max-wid
 h3{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.7px}
 p{font-size:24px;line-height:1.55;color:var(--body);text-wrap:pretty}
 .accent{color:var(--accent)}
+.subhead{font-size:31px;line-height:1.3;font-weight:500;color:var(--accent);letter-spacing:-.8px;margin-top:14px;text-wrap:balance}
+strong{font-weight:600;color:var(--ink)}
+.takeaway em{font-style:italic}
 
 /* Cover and close */
 .cover{align-items:center;text-align:center;justify-content:flex-start;padding-top:74px}
@@ -89,12 +92,13 @@ p{font-size:24px;line-height:1.55;color:var(--body);text-wrap:pretty}
 .narrative{gap:46px}
 .narrative .row{display:grid;grid-template-columns:360px minmax(0,1fr);gap:64px;align-items:baseline}
 .narrative .row h3{color:var(--accent);font-size:28px}
-.narrative .row p{font-size:26px;max-width:900px}
+.narrative .row p{font-size:26px;max-width:980px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:96px;align-items:center}
 
 /* Product slides: copy left, one real screen right */
 .product{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);grid-template-rows:auto 1fr;column-gap:84px;row-gap:34px;padding-top:110px}
 .product header{grid-column:1}
+.product h2{font-size:54px;white-space:nowrap;letter-spacing:-2.4px}
 .product .rows{grid-column:1;justify-content:flex-start;gap:26px}
 .product .row h3{font-size:24px}
 .product .row p{font-size:21px}
@@ -205,17 +209,17 @@ body.idle,body.idle #stage{cursor:none}
     <div class="brand r"><img src="assets/mark.png" alt=""><span>Mederium</span></div>
     <h1 class="r">Practice software<br>for doctors in Pakistan</h1>
     <p class="intro r">Clinic websites, online booking, patient records and Urdu–English<br>e-prescriptions, run from one AI workspace.</p>
-    <p class="byline r">Muhammad Qasim Ayub, Founder<br>LCE Idea Launch, Cohort 5 · 15 December 2026</p>
+    <p class="byline r">Muhammad Qasim Ayub, Founder</p>
     <aside>About 15 seconds. “I’m Qasim, founder of Mederium. Mederium is practice software for doctors in Pakistan, and it is already live in Lahore.”</aside>
   </section>
 
   <section class="slide" data-sky="near" data-pan="-4,0" aria-label="Problem">
-    <header><h2 class="r">Small clinics run on phone calls, paper and WhatsApp</h2></header>
+    <header><h2 class="r">The Problem</h2><p class="subhead r">Small clinics still run on phone calls, paper and WhatsApp</p></header>
     <div class="content">
       <div class="rows narrative">
-        <div class="row r"><h3>Before the visit</h3><p>Patients call or message to ask who is in, what a visit costs and when to come. The front desk answers the same questions all day.</p></div>
-        <div class="row r"><h3>During the visit</h3><p>Doctors handwrite or type every prescription, often with Urdu instructions around English medicine names.</p></div>
-        <div class="row r"><h3>At follow-up</h3><p>Past visits sit in paper files and chat threads, so the doctor rebuilds the history each time the patient returns.</p></div>
+        <div class="row r"><h3>Before the visit</h3><p>Patients still <strong>call or message</strong> to find out who is in, what a visit costs and when to come. The front desk answers <strong>the same questions all day</strong>.</p></div>
+        <div class="row r"><h3>During the visit</h3><p>Doctors <strong>handwrite or type every prescription</strong>, mixing Urdu instructions with English medicine names.</p></div>
+        <div class="row r"><h3>At follow-up</h3><p>Past visits are <strong>lost in paper files and chat threads</strong>, so the doctor <strong>rebuilds the history</strong> every time a patient returns.</p></div>
       </div>
     </div>
     <aside>About 30 seconds. Walk the three moments of a patient’s journey. The point: the doctor’s time goes to admin, and nothing connects the booking, the visit and the follow-up.</aside>
@@ -223,7 +227,7 @@ body.idle,body.idle #stage{cursor:none}
   </section>
 
   <section class="slide product" data-sky="near" data-pan="4,-1" aria-label="Clinic websites">
-    <header><h2 class="r">Clinic websites that<br>take bookings</h2></header>
+    <header><h2 class="r">What Mederium Does</h2><p class="subhead r">Clinic websites that take bookings</p></header>
     <div class="rows">
       <div class="row r"><h3>A website of its own</h3><p>Doctors, services, fees and hours on the clinic’s own address, not a listing beside competitors.</p></div>
       <div class="row r"><h3>Clinic AI answers patients</h3><p>Patients type or speak in Urdu or English. The assistant checks the schedule and books a free slot.</p></div>
@@ -235,7 +239,7 @@ body.idle,body.idle #stage{cursor:none}
   </section>
 
   <section class="slide product" data-sky="near" data-pan="-3,-1" aria-label="Doctor workspace">
-    <header><h2 class="r">An AI workspace<br>for the doctor</h2></header>
+    <header><h2 class="r">What Mederium Does</h2><p class="subhead r">An AI workspace for the doctor</p></header>
     <div class="rows">
       <div class="row r"><h3>Dictate the prescription</h3><p>Speak Urdu, English or both. Mederium drafts the diagnosis with its ICD-10 code, the medicines and Urdu instructions for the patient.</p></div>
       <div class="row r"><h3>Review, then issue</h3><p>The doctor checks every line and prints on their own pad. The prescription stays in the patient’s record for the next visit.</p></div>
@@ -247,12 +251,12 @@ body.idle,body.idle #stage{cursor:none}
   </section>
 
   <section class="slide" data-sky="mid" data-pan="0,2" aria-label="Traction">
-    <header><h2 class="r">Live in Lahore since October 2026</h2></header>
+    <header><h2 class="r">Revenue to Date</h2><p class="subhead r">Live in Lahore since October 2026</p></header>
     <div class="content">
       <div class="split">
         <div class="stat">
           <div class="metric r"><small>PKR</small><span data-count="100000">100,000</span></div>
-          <p class="metric-label r">collected to date. All 4 doctors pay.</p>
+          <p class="metric-label r">collected since October. All 4 doctors pay.</p>
           <p class="muted r">PKR 10,000 per doctor per month, at 2 partner clinics across 4 hospital locations in Lahore.</p>
         </div>
         <div class="rows">
@@ -266,7 +270,7 @@ body.idle,body.idle #stage{cursor:none}
   </section>
 
   <section class="slide" data-sky="near" data-pan="3,0" aria-label="Progress">
-    <header><h2 class="r">Built and launched in three months</h2></header>
+    <header><h2 class="r">Our Timeline</h2></header>
     <div class="content">
       <div class="timeline">
         <div class="r"><b>September</b><div><h3>Platform built</h3><p>Clinic websites, online booking, the doctor portal and its AI assistant.</p></div></div>
@@ -280,7 +284,7 @@ body.idle,body.idle #stage{cursor:none}
   </section>
 
   <section class="slide" data-sky="near" data-pan="-4,1" aria-label="Market">
-    <header><h2 class="r">Independent practices are our entry market</h2></header>
+    <header><h2 class="r">Our Target Client</h2><p class="subhead r">Independent practices are our entry market</p></header>
     <div class="content">
       <div class="split">
         <div class="stat">
@@ -367,13 +371,6 @@ body.idle,body.idle #stage{cursor:none}
     <footer><span>Mederium · Growth plan</span><span>10</span></footer>
   </section>
 
-  <section class="slide cover" data-sky="wide" aria-label="Close">
-    <div class="brand r"><img src="assets/mark.png" alt=""><span>Mederium</span></div>
-    <h1 class="r">Mederium is live.<br>Now we scale it.</h1>
-    <p class="intro r">Bringing Lahore’s independent clinics onto one platform<br>for booking, records and e-prescriptions.</p>
-    <p class="byline r">Muhammad Qasim Ayub, Founder<br><a href="https://mederium.com" target="_blank" rel="noopener">mederium.com</a> · <a href="mailto:hello@mederium.com">hello@mederium.com</a></p>
-    <aside>About 10 seconds. “Thank you. Happy to take questions.” Leave this slide up during Q&amp;A; the next three are for answers.</aside>
-  </section>
 
   <section class="slide" data-sky="near" data-pan="3,-1" aria-label="Comparison">
     <header><h2 class="r">How we differ from the doctor directories</h2></header>
@@ -389,36 +386,44 @@ body.idle,body.idle #stage{cursor:none}
           <tr class="r"><th>AI assistant for the doctor’s schedule</th><td class="us">Yes</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
         </tbody>
       </table>
-      <p class="takeaway r">Directories list a doctor beside competitors and own the patient relationship. Mederium gives the clinic its own.</p>
+      <p class="takeaway r"><em>Directories list a doctor beside competitors and own the patient relationship. Mederium gives the clinic its own.</em></p>
     </div>
     <aside>For questions. Checked against each company’s own website and app listings: Oladoc, Marham and InstaCare in November 2026, DoctorLane on 10 December 2026. DoctorLane’s AI finds doctors and books across its directory; its prescription builder is typed and prints dose timings in Urdu and English, with no voice dictation advertised.</aside>
-    <footer><span class="accent">For questions · Checked November–December 2026</span><span>A1</span></footer>
+    <footer><span>Mederium · Checked November–December 2026</span><span>11</span></footer>
   </section>
 
   <section class="slide" data-sky="near" data-pan="-4,0" aria-label="Patient data">
     <header><h2 class="r">Patient data stays with the doctor</h2></header>
     <div class="content">
       <div class="rows narrative">
-        <div class="row r"><h3>Separate records</h3><p>Each doctor’s patients are kept apart, even inside a shared clinic, unless the doctor chooses to share them.</p></div>
-        <div class="row r"><h3>Limited staff access</h3><p>Assistants manage appointments and basic details but cannot read clinical records or prescriptions.</p></div>
-        <div class="row r"><h3>Protected and recoverable</h3><p>Encrypted connections and files, daily backups, and 30 days to recover anything deleted. Patient data is never sold or used to train AI models.</p></div>
+        <div class="row r"><h3>Separate records</h3><p>Each doctor’s patients are <strong>kept apart</strong>, even inside a shared clinic, unless the doctor <strong>chooses to share</strong> them.</p></div>
+        <div class="row r"><h3>Limited staff access</h3><p>Assistants manage appointments and basic details but <strong>cannot read clinical records or prescriptions</strong>.</p></div>
+        <div class="row r"><h3>Protected and recoverable</h3><p><strong>Encrypted</strong> connections and files, <strong>daily backups</strong>, and <strong>30 days to recover</strong> anything deleted. Patient data is <strong>never sold or used to train AI models</strong>.</p></div>
       </div>
     </div>
     <aside>For questions about privacy, regulation or AI safety. On AI errors: the AI only drafts; the doctor reviews and issues every prescription.</aside>
-    <footer><span class="accent">For questions</span><span>A2</span></footer>
+    <footer><span>Mederium</span><span>12</span></footer>
   </section>
 
   <section class="slide" data-sky="near" data-pan="4,1" aria-label="What comes next">
     <header><h2 class="r">What comes next on the platform</h2></header>
     <div class="content">
       <div class="rows narrative">
-        <div class="row r"><h3>Doctor app in the stores</h3><p>The iOS and Android app is built. Store release follows the company’s developer account approval.</p></div>
-        <div class="row r"><h3>Live calls on clinic websites</h3><p>Patients call the clinic website in Urdu or English and book into the same schedule. Sold as Enterprise.</p></div>
-        <div class="row r"><h3>WhatsApp assistant</h3><p>Clinic enquiries and booking on WhatsApp through the official Business integration.</p></div>
+        <div class="row r"><h3>Doctor app in the stores</h3><p>The <strong>iOS and Android app is built</strong>. Store release follows the company’s developer account approval.</p></div>
+        <div class="row r"><h3>Live calls on clinic websites</h3><p>Patients <strong>call the clinic website in Urdu or English</strong> and <strong>book into the same schedule</strong>. Sold as <strong>Enterprise</strong>.</p></div>
+        <div class="row r"><h3>WhatsApp assistant</h3><p>Clinic enquiries and booking <strong>on WhatsApp</strong> through the <strong>official Business integration</strong>.</p></div>
       </div>
     </div>
     <aside>For questions about the roadmap. Live calls are built and stay off until live checks pass.</aside>
-    <footer><span class="accent">For questions</span><span>A3</span></footer>
+    <footer><span>Mederium</span><span>13</span></footer>
+  </section>
+
+  <section class="slide cover" data-sky="wide" aria-label="Close">
+    <div class="brand r"><img src="assets/mark.png" alt=""><span>Mederium</span></div>
+    <h1 class="r">Mederium is live.<br>Now we scale it.</h1>
+    <p class="intro r">Bringing Pakistan’s independent clinics onto one platform<br>for booking, records and e-prescriptions.</p>
+    <p class="byline r">Muhammad Qasim Ayub, Founder<br><a href="https://mederium.com" target="_blank" rel="noopener">mederium.com</a> · <a href="mailto:hello@mederium.com">hello@mederium.com</a></p>
+    <aside>About 10 seconds. “Thank you. Happy to take questions.” Leave this slide up during Q&amp;A.</aside>
   </section>
 
 </div>
